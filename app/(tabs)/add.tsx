@@ -1,0 +1,43 @@
+import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ItemData } from '../../constants/types';
+import { saveItem } from '../../hooks/useStorage';
+
+export default function AddScreen() {
+  const [title, setTitle] = useState('');
+  const [desc, setDesc] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+
+  const handleSave = async () => {
+    if (!title || !desc || !imageUrl) {
+      Alert.alert('แจ้งเตือน', 'กรุณากรอกข้อมูลให้ครบถ้วน');
+      return;
+    }
+    const newItem: ItemData = { id: Date.now().toString(), title, desc, imageUrl };
+    await saveItem(newItem);
+    Alert.alert('สำเร็จ', 'บันทึกข้อมูลแล้ว');
+    setTitle(''); setDesc(''); setImageUrl('');
+    router.push('/'); // กลับไปหน้าแสดงข้อมูล
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.header}>เพิ่มข้อมูลใหม่</Text>
+      <TextInput style={styles.input} placeholder="หัวข้อ" value={title} onChangeText={setTitle} />
+      <TextInput style={styles.input} placeholder="รายละเอียด" value={desc} onChangeText={setDesc} />
+      <TextInput style={styles.input} placeholder="ลิงก์รูปภาพ (URL)" value={imageUrl} onChangeText={setImageUrl} />
+      <TouchableOpacity style={styles.btn} onPress={handleSave}>
+        <Text style={styles.btnText}>บันทึกข้อมูล</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 25, backgroundColor: '#fff' },
+  header: { fontSize: 24, fontWeight: 'bold', marginBottom: 20, color: '#2D3436' },
+  input: { borderWidth: 1, borderColor: '#eee', padding: 15, borderRadius: 10, marginBottom: 15 },
+  btn: { backgroundColor: '#0984E3', padding: 15, borderRadius: 10, alignItems: 'center' },
+  btnText: { color: '#fff', fontSize: 16, fontWeight: '600' }
+});

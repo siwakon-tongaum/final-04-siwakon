@@ -17,7 +17,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>รายการทั้งหมด</Text>
+      <Text style={styles.header}>Location List</Text>
       <FlatList
         data={data}
         renderItem={({ item }) => (
@@ -31,7 +31,9 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: '#F8F9FA' }, // ข้อ 8 สีมิตรต่อผู้ใช้
+  container: { flex: 1, padding: 20, backgroundColor: '#dbecff' },
+ 
   header: { fontSize: 24, fontWeight: 'bold', marginBottom: 20 },
+
   empty: { textAlign: 'center', color: '#999', marginTop: 40 }
 });

@@ -1,9 +1,9 @@
-import React, { useState, useCallback } from 'react';
-import { View, FlatList, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
-import { useFocusEffect } from 'expo-router';
-import { getItems, deleteItem } from '../../hooks/useStorage';
-import { ItemData } from '../../constants/types';
 import { Ionicons } from '@expo/vector-icons';
+import { useFocusEffect } from 'expo-router';
+import React, { useCallback, useState } from 'react';
+import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ItemData } from '../../constants/types';
+import { deleteItem, getItems } from '../../hooks/useStorage';
 
 export default function ManageScreen() {
   const [items, setItems] = useState<ItemData[]>([]);
@@ -11,16 +11,17 @@ export default function ManageScreen() {
   useFocusEffect(useCallback(() => { getItems().then(setItems); }, []));
 
   const confirmDelete = (id: string) => {
-    Alert.alert('ยืนยันการลบ', 'คุณต้องการลบข้อมูลนี้ใช่หรือไม่?', [
-      { text: 'ยกเลิก' },
-      { text: 'ลบ', onPress: async () => setItems(await deleteItem(id)), style: 'destructive' }
+    Alert.alert('Delete place', 'Are you sure?, Do you want to delete the place?', [
+      { text: 'Cancle' },
+      { text: 'Confirm', onPress: async () => setItems(await deleteItem(id)), style: 'destructive' }
     ]);
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>จัดการ/ลบข้อมูล</Text>
+      <Text style={styles.header}>Delete Place</Text>
       <FlatList
+
         data={items}
         keyExtractor={item => item.id}
         renderItem={({ item }) => (
@@ -37,8 +38,11 @@ export default function ManageScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: '#FFF5F5' },
+  container: { flex: 1, padding: 20, backgroundColor: '#dbecff' },
+
   header: { fontSize: 24, fontWeight: 'bold', marginBottom: 20, color: '#D63031' },
+
   item: { flexDirection: 'row', justifyContent: 'space-between', padding: 20, backgroundColor: '#fff', borderRadius: 10, marginBottom: 10 },
+
   itemText: { fontSize: 16, fontWeight: '500' }
 });
